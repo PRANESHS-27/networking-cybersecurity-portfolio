@@ -1,6 +1,7 @@
 # Day 01 – Network & Cybersecurity Lab Setup
 
 ## 1. Objective
+
 Set up a personal cybersecurity lab using VirtualBox and Kali Linux. Prepare the environment for learning networking, system administration, and practical cybersecurity.
 
 ## 2. System Information
@@ -46,8 +47,6 @@ Configured VirtualBox to store virtual machines in:
 
 ## 5. System Verification
 
-Executed the following commands in the Kali terminal.
-
 ### Check operating system
 
 ```bash
@@ -74,24 +73,24 @@ nproc
 
 ## 6. Basic Network Configuration
 
-Executed:
+### Inspect network interfaces
 
 ```bash
 ip addr
 ```
 
-**Observation:**
+**Observations:**
 - Network interface: `eth0`
 - IPv4 address: `10.0.2.15/24`
 - Loopback interface: `lo`
 
-Checked routing:
+### Inspect routing table
 
 ```bash
 ip route
 ```
 
-**Observation:**
+**Observations:**
 - Default gateway: `10.0.2.2`
 - Network: `10.0.2.0/24`
 - Interface: `eth0`
@@ -114,22 +113,112 @@ ping -c 4 google.com
 
 **Result:** Domain successfully resolved to `142.250.207.78`. All 4 packets received with 0% packet loss.
 
-## 8. Security and Configuration Notes
+## 8. Practical Network Inspection
+
+### Task 1: Network Interface Inspection
+
+Command:
+
+```bash
+ip -br addr
+```
+
+**Observations:**
+- `lo` is the loopback interface.
+- `eth0` is the active network interface.
+- Kali IPv4 address: `10.0.2.15/24`.
+- Network interface status: UP.
+- IPv6 addresses were also assigned to `eth0`.
+
+### Task 2: Neighbour Table Inspection
+
+Command:
+
+```bash
+ip neigh
+```
+
+**Initial observation:**
+- Detected IPv6 link-local router address: `fe80::2`.
+- Router MAC address: `52:54:00:12:35:00`.
+- Initial neighbour state: STALE.
+
+**Learning:** The neighbour table stores information about devices discovered on the local network, including their IP and MAC addresses.
+
+### Task 3: Listening Port Inspection
+
+Command:
+
+```bash
+ss -tuln
+```
+
+**Observation:**
+- No listening TCP or UDP sockets were displayed during inspection.
+
+**Learning:** Listening ports indicate services waiting for network connections. Identifying them helps understand a system's network attack surface.
+
+## 9. Default Gateway Connectivity Test
+
+### Command
+
+```bash
+ping -c 2 10.0.2.2
+```
+
+**Results:**
+
+| Measurement | Result |
+|---|---:|
+| Packets transmitted | 2 |
+| Packets received | 2 |
+| Packet loss | 0% |
+| Minimum response time | 0.370 ms |
+| Average response time | 0.744 ms |
+| Maximum response time | 1.118 ms |
+
+**Conclusion:** Successfully established connectivity between Kali Linux and the VirtualBox NAT gateway.
+
+### Neighbour Table Verification
+
+Command:
+
+```bash
+ip neigh
+```
+
+**Observations:**
+- Gateway IPv4 address: `10.0.2.2`
+- Gateway IPv6 address: `fe80::2`
+- Gateway MAC address: `52:54:00:12:35:00`
+- IPv4 neighbour state: REACHABLE
+- IPv6 neighbour state: STALE
+
+**Learning:**
+- IP addresses identify network-layer endpoints.
+- MAC addresses are used for communication over the local network link.
+- The IPv4 neighbour entry became REACHABLE after gateway communication.
+- STALE indicates that a neighbour entry has not recently been confirmed.
+
+## 10. Security and Configuration Notes
 
 - Changed the default Kali Linux password.
 - Kept the VM network adapter in NAT mode for internet access.
 - Created a separate workspace for cybersecurity lab files.
 - Virtual machine files are stored locally and are not included in this GitHub repository.
 
-## 9. Challenges and Learning
+## 11. Challenges and Learning
 
 - Learned how to import a prebuilt Kali Linux virtual machine.
 - Understood basic VirtualBox resource allocation.
 - Practiced checking Linux system information.
-- Identified the network interface, IPv4 address, and default gateway.
+- Identified network interfaces, IPv4 addresses, and default gateways.
 - Verified internet connectivity and DNS resolution.
+- Inspected the neighbour table and gateway MAC address.
+- Checked listening TCP and UDP ports.
+- Understood basic gateway communication.
 
-## 10. Day 1 Progress
+## 12. Day 1 Progress
 
 - [x] Installed VirtualBox.
 - [x] Created cybersecurity workspace.
@@ -140,16 +229,21 @@ ping -c 4 google.com
 - [x] Checked network interface and routing.
 - [x] Tested IP connectivity.
 - [x] Tested DNS resolution.
+- [x] Inspected network interfaces.
+- [x] Examined the neighbour table.
+- [x] Inspected listening ports.
+- [x] Tested default gateway connectivity.
+- [x] Verified gateway MAC address.
 
-## 11. Next Practical Tasks
+## 13. Next Practical Tasks
 
-- Inspect the local network gateway.
-- Examine the ARP/neighbour table.
-- Identify listening network ports.
-- Understand the difference between network interfaces, ports, and services.
+- Understand TCP and UDP communication.
+- Learn common network ports and their services.
+- Explore packet analysis using Wireshark.
+- Prepare an isolated virtual network for future security experiments.
 
 ---
 
 **Project:** Personal Network & Cybersecurity Home Lab  
 **Day:** 01  
-**Status:** Initial environment setup completed; practical network inspection is pending.s
+**Status:** Initial lab setup and basic network inspection completed.
